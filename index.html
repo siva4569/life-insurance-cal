@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Insurance Premium Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <div class="title-section">
+                <h1>Life Insurance Premium Estimator</h1>
+                <p class="subtitle">Get an instant quotation</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <div class="content-wrapper">
+            <!-- Form Section -->
+            <section class="form-section">
+                <h2>Your Details</h2>
+                <form id="premiumForm">
+                    <!-- Customer Name -->
+                    <div class="form-group">
+                        <label for="name">Customer Name *</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input 
+                                    type="radio" 
+                                    name="gender" 
+                                    value="male"
+                                    required
+                                >
+                                <span>Male</span>
+                            </label>
+                            <label class="radio-label">
+                                <input 
+                                    type="radio" 
+                                    name="gender" 
+                                    value="female"
+                                    required
+                                >
+                                <span>Female</span>
+                            </label>
+                        </div>
+                        <span class="error-message" id="genderError"></span>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input 
+                            type="date" 
+                            id="dob" 
+                            name="dob"
+                            required
+                        >
+                        <span class="error-message" id="dobError"></span>
+                    </div>
+
+                    <!-- Age Display -->
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input 
+                            type="text" 
+                            id="age" 
+                            name="age"
+                            placeholder="Auto-calculated"
+                            readonly
+                        >
+                    </div>
+
+                    <!-- Coverage Amount -->
+                    <div class="form-group">
+                        <label for="coverage">Coverage Amount *</label>
+                        <select id="coverage" name="coverage" required>
+                            <option value="">-- Select Coverage --</option>
+                            <option value="50L">₹50 Lakhs</option>
+                            <option value="1Cr">₹1 Crore</option>
+                        </select>
+                        <span class="error-message" id="coverageError"></span>
+                    </div>
+
+                    <!-- Premium Paying Term -->
+                    <div class="form-group">
+                        <label for="planType">Premium Paying Term *</label>
+                        <select id="planType" name="planType" required>
+                            <option value="">-- Select Premium Paying Term --</option>
+                            <option value="regular">Regular Premium</option>
+                            <option value="10pay">10 Pay</option>
+                            <option value="till60">Pay till 60</option>
+                        </select>
+                        <span class="error-message" id="planTypeError"></span>
+                    </div>
+
+                    <!-- Policy Term -->
+                    <div class="form-group">
+                        <label for="policyTerm">Policy Term *</label>
+                        <select id="policyTerm" name="policyTerm" required>
+                            <option value="">-- Select Policy Term --</option>
+                            <option value="till60">Upto 60</option>
+                            <option value="till70">Upto 70</option>
+                            <option value="till75">Upto 75</option>
+                        </select>
+                        <span class="error-message" id="policyTermError"></span>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Calculate Premium</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section" id="resultSection">
+                <div class="quotation-card" id="quotationCard">
+                    <div class="card-header">
+                        <h2>Your Quotation</h2>
+                        <span class="card-icon">📋</span>
+                    </div>
+
+                    <div class="card-content">
+                        <div class="result-grid">
+                            <div class="card-item">
+                                <span class="label">Customer Name</span>
+                                <span class="value" id="resultName">-</span>
+                            </div>
+
+                            <div class="card-item">
+                                <span class="label">Gender</span>
+                                <span class="value" id="resultGender">-</span>
+                            </div>
+
+                            <div class="card-item">
+                                <span class="label">Age</span>
+                                <span class="value" id="resultAge">-</span>
+                            </div>
+
+                            <div class="card-item">
+                                <span class="label">Coverage Amount</span>
+                                <span class="value" id="resultCoverage">-</span>
+                            </div>
+
+                            <div class="card-item">
+                                <span class="label">Premium Paying Term</span>
+                                <span class="value" id="resultPlanType">-</span>
+                            </div>
+
+                            <div class="card-item">
+                                <span class="label">Coverage Period</span>
+                                <span class="value" id="resultCoveragePeriod">-</span>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="card-row premium-row">
+                            <span class="label">Yearly Premium</span>
+                            <span class="value premium-value" id="resultPremium">₹0</span>
+                        </div>
+
+                        <div class="card-row">
+                            <span class="label">Monthly Premium</span>
+                            <span class="value" id="resultMonthlyPremium">₹0</span>
+                        </div>
+
+                        <div class="policy-benefits">
+                            <h3>Policy Benefits</h3>
+                            <ul>
+                                <li>Up to 16% discount on 1st Year Premium</li>
+                                <li>Free Health Benefits upto ₹31k p.a.</li>
+                                <li>60 Critical Illnesses Covered Including cancer</li>
+                                <li>₹2 Cr. Life Cover @ ₹18 per day</li>
+                                <li>Lifelong income for Parents</li>
+                                <li>Tax Benefits up to ₹46,800</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <p class="disclaimer">
+                            ⚠️ This is an indicative premium for illustration purposes only. 
+                            Please contact our agent for detailed information and exact quotation.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Life Insurance Premium Estimator. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
